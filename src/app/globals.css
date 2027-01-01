@@ -3,22 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #131211;
-  --foreground: #ece7de;
-  --muted: #9a948a;
-  --accent: #d29a5c;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--font-geist-sans), -apple-system, "Segoe UI", Helvetica,
-    Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  --background: #fff;
+  --foreground: #111;
+  --grey: #767676;
+  --line: #bbb;
 }

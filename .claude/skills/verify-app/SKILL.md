@@ -33,8 +33,7 @@ With the Fredrin CLI (any browser driver works, e.g. Playwright):
 ```bash
 ./.fredrin/fredrin browser navigate http://localhost:3111
 ./.fredrin/fredrin browser text
-./.fredrin/fredrin browser click 'nav a[href="#work"]'
-./.fredrin/fredrin browser eval 'location.hash'
+./.fredrin/fredrin browser eval 'document.documentElement.scrollHeight <= innerHeight'
 ./.fredrin/fredrin browser console
 ```
 
@@ -43,7 +42,7 @@ Walk the feature map below. Update it when the page changes.
 ## Evidence
 
 - `./.fredrin/fredrin browser screenshot --out <file outside the repo>`; look at the image before trusting it.
-- Record the HTTP codes, the hash after the click and any console errors.
+- Record the HTTP codes, the scroll check and any console errors.
 - A local pass does not prove publishing. For that, read the Vercel deployment of the pushed commit:
   `gh api "repos/jaequery/jaequery.dev/deployments?sha=<full sha>"`, then `.../deployments/<id>/statuses`; the newest state must be `success`.
 
@@ -60,10 +59,7 @@ Keep screenshots and logs out of the repo.
 
 | Feature | How to check | Expected |
 |---|---|---|
-| Intro | read the `h1` | "I make ideas ship." |
-| Header links | click About, Work, Contact | hash becomes `#about`, `#work`, `#contact`, and that section exists |
-| Book a call | read both Calendly links | `https://calendly.com/jaequery`, new tab |
-| Work list | count rows in `#work` | 5 ventures, each with dates |
-| Skills | read `#skills` | the short list of tools |
-| Social links | read the footer links | GitHub, X, LinkedIn, new tab |
-| Phone width | view at about 390px | no sideways scrolling |
+| Text | read `main` | "Jae Lee" (the `h1`), "I make ideas ship.", "Founder, Nobrainer Labs", "Builder and CTO, 20 years" |
+| Links | read the `nav` links | Schedule a call (Calendly), GitHub, X, LinkedIn, in that order, each in a new tab |
+| One screen | view at 1280x900 and 390x844 | no scrolling either way; links at the bottom left |
+| Focus | press Tab | the focused link shows an outline and a dark underline |
