@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
   title: "Jae Lee — jaequery.dev",
   description:
-    "Full-stack developer and serial entrepreneur. Scalable platforms, beautiful MVPs, and software that survives contact with production.",
+    "Jae Lee. I make ideas ship. Founder of Nobrainer Labs, builder and CTO for 20 years.",
 };
 
 export default function RootLayout({
@@ -21,7 +20,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} antialiased`}>{children}</body>
+      <body
+        className={`${jetbrainsMono.className} flex min-h-dvh flex-col justify-between bg-background px-6 py-8 text-[14px] leading-[1.7] text-foreground min-[601px]:p-10`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

@@ -11,8 +11,8 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        muted: "var(--muted)",
-        accent: "var(--accent)",
+        grey: "var(--grey)",
+        line: "var(--line)",
       },
     },
   },
