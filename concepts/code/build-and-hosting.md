@@ -15,4 +15,6 @@ Vercel builds every pushed branch as a Preview and `main` as Production, through
 - `next` and `eslint-config-next` are exact versions and move together.
 - `setup.sh` installs the locked dependencies in a fresh checkout.
 
-Every deployment from July to August 2026 failed with no reason visible on GitHub. Vercel's own log has the reason. A passing local build does not prove Vercel will publish: check the deployment status of the pushed commit.
+Every deployment from July to August 2026 failed at once, with no reason visible on GitHub. Publishing worked again on 2027-01-01, after the Node pin and the `next` patch update landed together. Which of the two fixed it is not known, so do not drop either.
+
+A passing local build does not prove Vercel will publish: check the deployment status of the pushed commit.
