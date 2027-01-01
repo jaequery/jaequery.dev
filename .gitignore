@@ -35,4 +35,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .gstack/
-.fredrin/
+.fredrin/*
+!.fredrin/setup.sh
+
+# package manager cache
+/.cache/
